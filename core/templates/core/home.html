@@ -1,0 +1,11 @@
+{% extends 'core/base.html' %}
+{% block title %}Home · zoro{% endblock title %}
+{% block content %}
+<h1 class="hero-title shimmer">Your All-in-One QR Tool</h1>
+<p class="hero-sub">Generate, Scan, and Track QR codes in seconds!</p>
+
+<div class="cta-grid">
+  <a href="{% url 'scanner-generate' %}" class="btn btn-primary">Generate QR</a>
+  <a href="{% url 'scanner-scan' %}" class="btn btn-ghost">Scan QR</a>
+</div>
+{% endblock content%}

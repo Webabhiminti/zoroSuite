@@ -1,0 +1,25 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}ZORO SCANNER{% endblock title %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="fade-in">
+  <nav class="nav">
+    <div class="brand">ZORO<span>Suite</span></div>
+    <ul>
+      <li><a href="{% url 'home' %}">Home</a></li>
+      <li><a href="{% url 'scanner-generate' %}">Generate</a></li>
+      <li><a href="{% url 'scanner-scan' %}">Scan</a></li>
+      <li><a href="{% url 'scanner-history' %}">History</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">{% block content %}{% endblock content %}</main>
+  <footer class="footer">© {{ now|date:"Y" }} ZORO SCANNER.</footer>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

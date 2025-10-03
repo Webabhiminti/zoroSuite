@@ -1,0 +1,44 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Scan · zoro{% endblock %}
+{% block content %}
+<h1>Scan QR</h1>
+<div class="grid two">
+  <form method="post" enctype="multipart/form-data" class="card" id="scan-form">
+    {% csrf_token %}
+    <label>Upload image</label>
+    {{ form.image }}
+    <div class="mt">
+      <button class="btn btn-primary" type="submit">Scan</button>
+      <button class="btn btn-ghost" type="button" id="camera-btn">Use Camera</button>
+    </div>
+  </form>
+
+  <div class="card">
+    <div id="cam-wrap" style="display:none">
+      <video id="video" playsinline autoplay style="width:100%;border-radius:12px"></video>
+      <div class="mt">
+        <button id="snap" class="btn btn-primary">Capture & Scan</button>
+        <button id="close-cam" class="btn btn-outline">Close</button>
+      </div>
+      <canvas id="canvas" style="display:none"></canvas>
+    </div>
+
+    {% if results is not None %}
+      {% if results %}
+        <div class="alert ok">Found {{ results|length }} result(s)</div>
+        <ul class="mt">
+          {% for r in results %}
+            <li style="margin:8px 0"><a href="{{ r }}" target="_blank" rel="noopener">{{ r }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <div class="alert warn">No QR code detected.</div>
+      {% endif %}
+    {% else %}
+      <p class="muted">Decoded results will appear here.</p>
+    {% endif %}
+  </div>
+</div>
+<script src="{% static 'scanner/js/scan.js' %}"></script>
+{% endblock %}

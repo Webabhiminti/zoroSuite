@@ -1,0 +1,45 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Generate · zoro{% endblock %}
+{% block content %}
+<h1>Generate QR</h1>
+<div class="grid two">
+  <form method="post" enctype="multipart/form-data" class="card">
+    {% csrf_token %}
+    <label>Text / URL</label>
+    {{ form.qrdata }}
+    <div class="grid two mt">
+      <div><label>Foreground</label>{{ form.fg_color }}</div>
+      <div><label>Background</label>{{ form.bg_color }}</div>
+    </div>
+    <div class="grid two mt">
+      <div><label>Scale</label>{{ form.scale }}</div>
+      <div><label>Border</label>{{ form.border }}</div>
+    </div>
+    <div class="grid two mt">
+      <div><label>Error Correction</label>{{ form.ec_level }}</div>
+      <div><label>Format</label>{{ form.fmt }}</div>
+    </div>
+    <div class="mt">
+      <label style="display:flex;gap:8px;align-items:center">{{ form.logo }} Add center logo</label>
+      {{ form.logo_file }}
+    </div>
+    <button class="btn btn-primary mt" type="submit">Generate</button>
+  </form>
+
+  <div class="card">
+    {% if ok and file %}
+      <div class="alert ok">Generated successfully.</div>
+      <div class="qr-preview">
+        <img class="responsive pulse" src="{{ file }}" alt="QR preview">
+      </div>
+      <div class="mt">
+        <a class="btn btn-primary" href="{{ file }}" download>Download</a>
+        <button class="btn btn-outline copy-url" data-copy="{{ request.scheme }}://{{ request.get_host }}{{ file }}">Copy URL</button>
+      </div>
+    {% else %}
+      <p class="muted">Your QR preview will appear here after generation.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
